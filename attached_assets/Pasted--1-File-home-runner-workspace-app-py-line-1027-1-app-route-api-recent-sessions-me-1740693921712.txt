@@ -1,0 +1,56 @@
+[1]   File "/home/runner/workspace/app.py", line 1027
+[1]     @app.route("/api/recent_sessions", methods=["GET"])
+[1]     ^
+[1] SyntaxError: invalid syntax
+[1] python app.py exited with code 1
+[0] (node:1007) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+[0] (Use `node --trace-deprecation ...` to show where the warning was created)
+[0] (node:1007) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+[0] Starting the development server...
+[0] 
+[0] One of your dependencies, babel-preset-react-app, is importing the
+[0] "@babel/plugin-proposal-private-property-in-object" package without
+[0] declaring it in its dependencies. This is currently working because
+[0] "@babel/plugin-proposal-private-property-in-object" is already in your
+[0] node_modules folder for unrelated reasons, but it may break at any time.
+[0] 
+[0] babel-preset-react-app is part of the create-react-app project, which
+[0] is not maintianed anymore. It is thus unlikely that this bug will
+[0] ever be fixed. Add "@babel/plugin-proposal-private-property-in-object" to
+[0] your devDependencies to work around this error. This will make this message
+[0] go away.
+[0]   
+[0] Compiled with warnings.
+[0] 
+[0] [eslint] 
+[0] src/App.js
+[0]   Line 34:8:     'ShareIcon' is defined but never used                                                                                                             no-unused-vars
+[0]   Line 42:8:     'CodeIcon' is defined but never used                                                                                                              no-unused-vars
+[0]   Line 140:10:   'Headers' is assigned a value but never used                                                                                                      no-unused-vars
+[0]   Line 142:10:   'combinedTextFile' is assigned a value but never used                                                                                             no-unused-vars
+[0]   Line 146:10:   'finalTranscription' is assigned a value but never used                                                                                           no-unused-vars
+[0]   Line 147:10:   'currentTranscription' is assigned a value but never used                                                                                         no-unused-vars
+[0]   Line 197:24:   'setShowDevPanel' is assigned a value but never used                                                                                              no-unused-vars
+[0]   Line 221:6:    React Hook useEffect has a missing dependency: 'DISABLE_FRONTEND_LOGGING'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+[0]   Line 267:6:    React Hook useEffect has a missing dependency: 'DISABLE_FRONTEND_LOGGING'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+[0]   Line 918:6:    React Hook useEffect has missing dependencies: 'fetchMeetingMemos' and 'fetchRecentSessions'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+[0]   Line 1687:23:  'displayDate' is assigned a value but never used                                                                                                  no-unused-vars
+[0] 
+[0] Search for the keywords to learn more about each warning.
+[0] To ignore, add // eslint-disable-next-line to the line before.
+[0] 
+[0] WARNING in [eslint] 
+[0] src/App.js
+[0]   Line 34:8:     'ShareIcon' is defined but never used                                                                                                             no-unused-vars
+[0]   Line 42:8:     'CodeIcon' is defined but never used                                                                                                              no-unused-vars
+[0]   Line 140:10:   'Headers' is assigned a value but never used                                                                                                      no-unused-vars
+[0]   Line 142:10:   'combinedTextFile' is assigned a value but never used                                                                                             no-unused-vars
+[0]   Line 146:10:   'finalTranscription' is assigned a value but never used                                                                                           no-unused-vars
+[0]   Line 147:10:   'currentTranscription' is assigned a value but never used                                                                                         no-unused-vars
+[0]   Line 197:24:   'setShowDevPanel' is assigned a value but never used                                                                                              no-unused-vars
+[0]   Line 221:6:    React Hook useEffect has a missing dependency: 'DISABLE_FRONTEND_LOGGING'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+[0]   Line 267:6:    React Hook useEffect has a missing dependency: 'DISABLE_FRONTEND_LOGGING'. Either include it or remove the dependency array                       react-hooks/exhaustive-deps
+[0]   Line 918:6:    React Hook useEffect has missing dependencies: 'fetchMeetingMemos' and 'fetchRecentSessions'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+[0]   Line 1687:23:  'displayDate' is assigned a value but never used                                                                                                  no-unused-vars
+[0] 
+[0] webpack compiled with 1 warning

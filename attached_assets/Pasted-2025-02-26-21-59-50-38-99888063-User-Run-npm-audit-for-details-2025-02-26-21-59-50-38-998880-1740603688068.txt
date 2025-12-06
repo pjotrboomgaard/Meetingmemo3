@@ -1,0 +1,128 @@
+2025-02-26 21:59:50.38
+99888063
+User
+Run `npm audit` for details.
+2025-02-26 21:59:50.38
+99888063
+User
+npm notice
+2025-02-26 21:59:50.38
+99888063
+User
+npm notice New major version of npm available! 10.8.2 -> 11.1.0
+2025-02-26 21:59:50.38
+99888063
+User
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.1.0
+2025-02-26 21:59:50.38
+99888063
+User
+npm notice To update run: npm install -g npm@11.1.0
+2025-02-26 21:59:50.38
+99888063
+User
+npm notice
+2025-02-26 21:59:50.52
+99888063
+User
+> my-app@0.1.0 start:full
+2025-02-26 21:59:50.52
+99888063
+User
+> concurrently "react-scripts start" "python app.py"
+2025-02-26 21:59:54.78
+99888063
+User
+[0]
+2025-02-26 21:59:54.78
+99888063
+User
+Invalid options object. Dev Server has been initialized using an options object that does not match the API schema.
+2025-02-26 21:59:54.78
+99888063
+User
+[0] - options.allowedHosts[0] should be a non-empty string.
+2025-02-26 21:59:54.80
+99888063
+User
+[0] react-scripts start exited with code 1
+2025-02-26 22:00:00.21
+99888063
+User
+[1] WARNING:werkzeug:Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-02-26 22:00:00.21
+99888063
+User
+[1]
+2025-02-26 22:00:00.21
+99888063
+User
+Flask is running on port 3001
+2025-02-26 22:00:00.21
+99888063
+User
+[1] * Serving Flask app 'app'
+2025-02-26 22:00:00.21
+99888063
+User
+[1] * Debug mode: off
+2025-02-26 22:00:00.21
+99888063
+User
+[1]
+2025-02-26 22:00:00.21
+99888063
+User
+INFO:werkzeug:WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+2025-02-26 22:00:00.21
+99888063
+User
+[1] * Running on all addresses (0.0.0.0)
+2025-02-26 22:00:00.21
+99888063
+User
+[1] * Running on http://127.0.0.1:3001
+2025-02-26 22:00:00.21
+99888063
+User
+[1] * Running on http://169.254.8.1:3001
+2025-02-26 22:00:00.21
+99888063
+User
+[1]
+2025-02-26 22:00:00.21
+99888063
+User
+INFO:werkzeug:Press CTRL+C to quit
+2025-02-26 22:00:00.21
+99888063
+User
+[1] INFO:werkzeug: * Restarting with stat
+2025-02-26 22:00:02.20
+99888063
+User
+[1] WARNING:werkzeug:Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-02-26 22:00:03.72
+99888063
+User
+[1]
+2025-02-26 22:00:03.72
+99888063
+User
+INFO:werkzeug:127.0.0.1 - - [26/Feb/2025 21:00:03] "GET / HTTP/1.1" 404 -
+2025-02-26 22:00:26.97
+99888063
+User
+[1]
+2025-02-26 22:00:26.97
+99888063
+User
+INFO:werkzeug:127.0.0.1 - - [26/Feb/2025 21:00:26] "GET /socket.io/?EIO=4&transport=polling&t=egi644ic HTTP/1.1" 200 -
+2025-02-26 22:00:27.11
+99888063
+User
+[1]
+2025-02-26 22:00:27.11
+99888063
+User
+INFO:app:Client connected: 7kr-PLDXO9HgY82oAAAB

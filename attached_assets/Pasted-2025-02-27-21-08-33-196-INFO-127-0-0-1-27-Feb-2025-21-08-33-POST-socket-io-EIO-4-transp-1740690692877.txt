@@ -1,0 +1,89 @@
+2025-02-27 21:08:33,196 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:33] "POST /socket.io/?EIO=4&transport=polling&t=u6sgojgk&sid=IeHjyoorvwpEgCt8AABo HTTP/1.1" 200 -
+2025-02-27 21:08:33,313 - ERROR - message handler error
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/server.py", line 441, in run_handler
+    return self.handlers[event](*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/server.py", line 641, in _handle_eio_message
+    pkt = self.packet_class(encoded_packet=data)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/packet.py", line 43, in __init__
+    self.attachment_count = self.decode(encoded_packet) or 0
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/packet.py", line 77, in decode
+    self.packet_type = int(ep[0:1])
+                       ^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: b'\xfe'
+2025-02-27 21:08:34,357 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:36,407 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:36] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:39,732 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:39] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:44,381 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:49,720 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:49] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:54,378 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:08:59,721 - INFO - 127.0.0.1 - - [27/Feb/2025 21:08:59] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:04,363 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:09,720 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:09] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:14,357 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:19,739 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:19] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:24,367 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:29,774 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:29] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:34,357 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:36,390 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:36] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:39,735 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:39] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:44,359 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:49,731 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:49] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:54,372 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:09:59,727 - INFO - 127.0.0.1 - - [27/Feb/2025 21:09:59] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:04,401 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:07,099 - INFO - Client disconnected: krZjgEGVheIZ4-gTAABl
+2025-02-27 21:10:07,100 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:07] "GET /socket.io/?EIO=4&transport=websocket&sid=a055cyA9bw-D-Td2AABk HTTP/1.1" 200 -
+2025-02-27 21:10:07,732 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:07] "GET /socket.io/?EIO=4&transport=polling&t=u8wtjjq5 HTTP/1.1" 200 -
+2025-02-27 21:10:07,861 - INFO - Client connected: K-fzYHJT-dDst1SvAABr
+2025-02-27 21:10:07,861 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:07] "POST /socket.io/?EIO=4&transport=polling&t=u8wxiabf&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:07,880 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:07] "GET /socket.io/?EIO=4&transport=polling&t=u8wxjo8i&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:08,033 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:08] "GET /socket.io/?EIO=4&transport=polling&t=u8x25kqc&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:08,036 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:08] "POST /socket.io/?EIO=4&transport=polling&t=u8x251vh&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:08,160 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:08] "GET /socket.io/?EIO=4&transport=polling&t=u8x5vx4p&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:08,424 - ERROR - post request handler error
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/server.py", line 301, in handle_request
+    socket.handle_post_request(environ)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/socket.py", line 111, in handle_post_request
+    p = payload.Payload(encoded_payload=body)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/payload.py", line 13, in __init__
+    self.decode(encoded_payload)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/payload.py", line 44, in decode
+    raise ValueError('Too many packets in payload')
+ValueError: Too many packets in payload
+2025-02-27 21:10:08,425 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:08] "POST /socket.io/?EIO=4&transport=polling&t=u8x8nf0m&sid=ZOmvb8o3IoYB3U5LAABq HTTP/1.1" 200 -
+2025-02-27 21:10:08,554 - ERROR - message handler error
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/engineio/server.py", line 441, in run_handler
+    return self.handlers[event](*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/server.py", line 641, in _handle_eio_message
+    pkt = self.packet_class(encoded_packet=data)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/packet.py", line 43, in __init__
+    self.attachment_count = self.decode(encoded_packet) or 0
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/socketio/packet.py", line 77, in decode
+    self.packet_type = int(ep[0:1])
+                       ^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: b'\xf0'
+2025-02-27 21:10:09,737 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:09] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:14,373 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:19,722 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:19] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:24,372 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:29,751 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:29] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:32,449 - INFO - Transcription stopped for client rU9Ck42JLxSsg0K-AABp
+2025-02-27 21:10:34,185 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:36,367 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:36] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:39,739 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:39] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:44,139 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:49,722 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:49] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:54,369 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:55,088 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:55] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:10:59,744 - INFO - 127.0.0.1 - - [27/Feb/2025 21:10:59] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 21:11:04,354 - INFO - 127.0.0.1 - - [27/Feb/2025 21:11:04] "GET /api/backend_logs HTTP/1.1" 200 -

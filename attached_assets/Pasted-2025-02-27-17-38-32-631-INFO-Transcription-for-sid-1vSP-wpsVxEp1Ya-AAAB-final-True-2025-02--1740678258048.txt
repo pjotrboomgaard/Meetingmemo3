@@ -1,0 +1,50 @@
+2025-02-27 17:38:32,631 - INFO - Transcription for sid 1vSP_wpsVxEp1Ya-AAAB:  (final=True)
+2025-02-27 17:38:35,458 - INFO - Transcription for sid 1vSP_wpsVxEp1Ya-AAAB:  (final=True)
+2025-02-27 17:38:37,857 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:37] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:38:47,865 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:47] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:38:49,015 - INFO - Client disconnected: 1vSP_wpsVxEp1Ya-AAAB
+2025-02-27 17:38:49,015 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:49] "GET /socket.io/?EIO=4&transport=websocket&sid=Yw8dx6IyqXG56P3EAAAA HTTP/1.1" 200 -
+2025-02-27 17:38:49,246 - INFO - Exiting recognize() loop for sid: 1vSP_wpsVxEp1Ya-AAAB
+2025-02-27 17:38:49,457 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:49] "[36mGET / HTTP/1.1[0m" 304 -
+2025-02-27 17:38:50,024 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:50] "[36mGET /static/css/main.9ecb2117.css HTTP/1.1[0m" 304 -
+2025-02-27 17:38:50,145 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:50] "[36mGET /static/js/main.04ac2a02.js HTTP/1.1[0m" 304 -
+2025-02-27 17:38:51,375 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "[36mGET /static/media/LogoMeetingMemo.d0b5967e68114708fcc9.png HTTP/1.1[0m" 304 -
+2025-02-27 17:38:51,385 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "[36mGET /static/media/Aptos-Bold.44d52cede70509c8f5b7.ttf HTTP/1.1[0m" 304 -
+2025-02-27 17:38:51,388 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "[36mGET /static/media/Aptos.28b557123cf03c7db634.ttf HTTP/1.1[0m" 304 -
+2025-02-27 17:38:51,487 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "GET /api/whoami HTTP/1.1" 200 -
+2025-02-27 17:38:51,497 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "GET /socket.io/?EIO=4&transport=polling&t=mp4cw469 HTTP/1.1" 200 -
+2025-02-27 17:38:51,622 - INFO - Client connected: 5Y3Hg1kSmO2EoZvxAAAD
+2025-02-27 17:38:51,622 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "POST /socket.io/?EIO=4&transport=polling&t=mp4iqhiv&sid=QenBbfSq8DSnMGqdAAAC HTTP/1.1" 200 -
+2025-02-27 17:38:51,631 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:51] "GET /socket.io/?EIO=4&transport=polling&t=mp4ixhof&sid=QenBbfSq8DSnMGqdAAAC HTTP/1.1" 200 -
+2025-02-27 17:38:52,069 - INFO - 172.31.128.39 - - [27/Feb/2025 17:38:52] "GET /socket.io/?EIO=4&transport=polling&t=mp4mcke1&sid=QenBbfSq8DSnMGqdAAAC HTTP/1.1" 200 -
+2025-02-27 17:39:01,420 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:39:11,414 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:39:21,430 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:39:31,418 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:39:41,441 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:39:51,413 - INFO - 172.31.128.39 - - [27/Feb/2025 17:39:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:01,425 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:11,443 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:21,414 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:31,425 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:41,409 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:40:51,443 - INFO - 172.31.128.39 - - [27/Feb/2025 17:40:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:01,411 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:11,439 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:21,410 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:31,463 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:41,420 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:41:51,429 - INFO - 172.31.128.39 - - [27/Feb/2025 17:41:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:01,417 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:11,417 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:21,442 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:31,424 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:41,431 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:42:51,411 - INFO - 172.31.128.39 - - [27/Feb/2025 17:42:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:01,421 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:11,420 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:21,422 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:31,413 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:41,418 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:43:51,544 - INFO - 172.31.128.39 - - [27/Feb/2025 17:43:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 17:44:01,414 - INFO - 172.31.128.39 - - [27/Feb/2025 17:44:01] "GET /api/backend_logs HTTP/1.1" 200 -

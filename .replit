@@ -1,0 +1,49 @@
+modules = ["nodejs-20", "python-3.12", "web", "postgresql-16"]
+run = "npm run start"
+
+[nix]
+channel = "stable-24_05"
+packages = ["c-ares", "cacert", "cairo", "cargo", "chromedriver", "ffmpeg-full", "freetype", "gdb", "ghostscript", "gitFull", "glibcLocales", "gmp", "gobject-introspection", "grpc", "gtk3", "iana-etc", "lcms2", "libcxx", "libffi", "libiconv", "libimagequant", "libjpeg", "libsndfile", "libtiff", "libwebp", "libxcrypt", "openjpeg", "openssl", "pkg-config", "portaudio", "qhull", "rustc", "tcl", "tk", "xcodebuild", "zeromq", "zlib"]
+
+[deployment]
+run = [
+  "sh",
+  "-c",
+  "pip install -r requirements.txt && npm install && npm run start:full",
+]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 80
+externalPort = 3001
+
+[[ports]]
+localPort = 81
+externalPort = 4200
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 3001
+externalPort = 80
+
+[[ports]]
+localPort = 3002
+externalPort = 3002
+
+[[ports]]
+localPort = 3003
+externalPort = 3003
+
+[[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
+localPort = 5001
+externalPort = 5173
+
+[objectStorage]
+defaultBucketID = "replit-objstore-4f2a8392-41b2-4204-8eb4-3c3c46ec690d"

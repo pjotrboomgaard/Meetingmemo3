@@ -1,0 +1,50 @@
+2025-02-27 18:51:54,411 - INFO - Transcribing chunk 2/6
+2025-02-27 18:51:54,411 - INFO - Chunk 2 size: 7.32 MB
+2025-02-27 18:51:54,652 - INFO - 172.31.128.39 - - [27/Feb/2025 18:51:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:51:56,477 - INFO - Chunk 2/6 API response status: 400
+2025-02-27 18:51:56,477 - ERROR - Error transcribing chunk 2: API returned status code 400: Could not parse multipart form
+2025-02-27 18:51:56,478 - INFO - Transcribing chunk 3/6
+2025-02-27 18:51:56,478 - INFO - Chunk 3 size: 7.32 MB
+2025-02-27 18:51:58,652 - INFO - Chunk 3/6 API response status: 400
+2025-02-27 18:51:58,652 - ERROR - Error transcribing chunk 3: API returned status code 400: Could not parse multipart form
+2025-02-27 18:51:58,656 - INFO - Transcribing chunk 4/6
+2025-02-27 18:51:58,658 - INFO - Chunk 4 size: 7.32 MB
+2025-02-27 18:52:00,596 - INFO - Chunk 4/6 API response status: 400
+2025-02-27 18:52:00,596 - ERROR - Error transcribing chunk 4: API returned status code 400: Could not parse multipart form
+2025-02-27 18:52:00,599 - INFO - Transcribing chunk 5/6
+2025-02-27 18:52:00,599 - INFO - Chunk 5 size: 7.32 MB
+2025-02-27 18:52:02,406 - INFO - Chunk 5/6 API response status: 400
+2025-02-27 18:52:02,406 - ERROR - Error transcribing chunk 5: API returned status code 400: Could not parse multipart form
+2025-02-27 18:52:02,408 - INFO - Transcribing chunk 6/6
+2025-02-27 18:52:02,408 - INFO - Chunk 6 size: 0.40 MB
+2025-02-27 18:52:02,786 - INFO - Chunk 6/6 API response status: 400
+2025-02-27 18:52:02,786 - ERROR - Error transcribing chunk 6: API returned status code 400: Could not parse multipart form
+2025-02-27 18:52:02,788 - INFO - Completed transcription, detected language: en
+2025-02-27 18:52:02,788 - INFO - Transcription (preview): [Error transcribing part 1]  [Error transcribing part 2]  [Error transcribing part 3]  [Error transcribing part 4]  [Error transcribing part 5]  [Error transcribing part 6]
+2025-02-27 18:52:02,789 - INFO - Language: en
+2025-02-27 18:52:02,789 - INFO - Total transcription length: 172 characters
+2025-02-27 18:52:02,789 - INFO - Processing 4 headers: ['Key Points', 'Action Items', 'Summary', 'Transcript']
+2025-02-27 18:52:02,789 - WARNING - No valid transcription data available
+2025-02-27 18:52:02,803 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:02] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-27 18:52:04,984 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:52:14,626 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:52:24,654 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:52:34,628 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:52:44,640 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:52:54,638 - INFO - 172.31.128.39 - - [27/Feb/2025 18:52:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:04,646 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:14,637 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:24,635 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:34,639 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:44,642 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:53:54,627 - INFO - 172.31.128.39 - - [27/Feb/2025 18:53:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:04,633 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:14,650 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:24,622 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:34,649 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:34] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:44,636 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:44] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:54:54,646 - INFO - 172.31.128.39 - - [27/Feb/2025 18:54:54] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:55:04,634 - INFO - 172.31.128.39 - - [27/Feb/2025 18:55:04] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:55:14,638 - INFO - 172.31.128.39 - - [27/Feb/2025 18:55:14] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:55:24,634 - INFO - 172.31.128.39 - - [27/Feb/2025 18:55:24] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:55:34,639 - INFO - 172.31.128.39 - - [27/Feb/2025 18:55:34] "GET /api/backend_logs HTTP/1.1" 200 -

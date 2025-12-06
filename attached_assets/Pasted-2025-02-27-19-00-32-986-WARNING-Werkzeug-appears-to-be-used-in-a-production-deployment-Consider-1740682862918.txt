@@ -1,0 +1,39 @@
+2025-02-27 19:00:32,986 - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-02-27 19:00:33,304 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:33] "GET / HTTP/1.1" 200 -
+2025-02-27 19:00:33,562 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:33] "GET /static/css/main.9ecb2117.css HTTP/1.1" 200 -
+2025-02-27 19:00:33,691 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:33] "GET /static/js/main.04ac2a02.js HTTP/1.1" 200 -
+2025-02-27 19:00:34,619 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "GET /static/media/LogoMeetingMemo.d0b5967e68114708fcc9.png HTTP/1.1" 200 -
+2025-02-27 19:00:34,674 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "GET /static/media/Aptos-Bold.44d52cede70509c8f5b7.ttf HTTP/1.1" 200 -
+2025-02-27 19:00:34,678 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "GET /static/media/Aptos.28b557123cf03c7db634.ttf HTTP/1.1" 200 -
+2025-02-27 19:00:34,757 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "GET /api/whoami HTTP/1.1" 200 -
+2025-02-27 19:00:34,870 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "GET /socket.io/?EIO=4&transport=polling&t=pm7qwuw0 HTTP/1.1" 200 -
+2025-02-27 19:00:34,996 - INFO - Client connected: tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:34,997 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:34] "POST /socket.io/?EIO=4&transport=polling&t=pm7z03us&sid=D4zaHDhf8eXbTfBYAAAA HTTP/1.1" 200 -
+2025-02-27 19:00:35,005 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:35] "GET /socket.io/?EIO=4&transport=polling&t=pm7zbuqc&sid=D4zaHDhf8eXbTfBYAAAA HTTP/1.1" 200 -
+2025-02-27 19:00:35,434 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:35] "GET /socket.io/?EIO=4&transport=polling&t=pm82nxyn&sid=D4zaHDhf8eXbTfBYAAAA HTTP/1.1" 200 -
+2025-02-27 19:00:46,235 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:46] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 19:00:46,650 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:46] "GET /processor.js HTTP/1.1" 200 -
+2025-02-27 19:00:46,787 - INFO - Transcription started for client tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:46,788 - INFO - Starting chunked recognize function for sid: tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:46,854 - INFO - Audio generator started for sid: tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:48,151 - INFO - Transcription stopped for client tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:48,245 - INFO - POST /api/process_audio
+2025-02-27 19:00:48,361 - INFO - Saved raw file as ./uploads/received_audio_20250227190048.webm
+2025-02-27 19:00:48,363 - INFO - Raw file size: 0.16 MB
+2025-02-27 19:00:48,370 - INFO - Streaming recognition chunk started for sid: tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:48,370 - INFO - Exiting recognize() loop for sid: tJsa_SrmkIuqAxqkAAAB
+2025-02-27 19:00:48,709 - INFO - Detected audio codec: opus
+2025-02-27 19:00:49,006 - INFO - Converted file to WAV: ./uploads/received_audio_20250227190048.wav
+2025-02-27 19:00:49,006 - INFO - WAV file size: 0.32 MB
+2025-02-27 19:00:49,238 - INFO - Audio duration: 10.5 seconds
+2025-02-27 19:00:49,238 - INFO - Processing 1 audio chunks
+2025-02-27 19:00:49,238 - INFO - Transcribing chunk 1/1
+2025-02-27 19:00:49,238 - INFO - Chunk 1 size: 0.32 MB
+2025-02-27 19:00:50,067 - INFO - OpenAI API response headers: {'Date': 'Thu, 27 Feb 2025 19:00:50 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-expose-headers': 'X-Request-ID', 'openai-organization': 'user-eijcxuugmnps3u8fft9li05h', 'openai-processing-ms': '585', 'openai-version': '2020-10-01', 'strict-transport-security': 'max-age=31536000; includeSubDomains; preload', 'via': 'envoy-router-7bfc9c5bcf-qbsmg', 'x-envoy-upstream-service-time': '555', 'x-ratelimit-limit-requests': '500', 'x-ratelimit-remaining-requests': '499', 'x-ratelimit-reset-requests': '120ms', 'x-request-id': 'req_0ebc47f1d89ca7f1b78b495ff9190874', 'cf-cache-status': 'DYNAMIC', 'Set-Cookie': '__cf_bm=FpqtaWzb_wiWTsmW7oopmmJMWrYd21t5kwvS0gwQMfE-1740682850-1.0.1.1-MfLkzWgYsCBZ6ZfMBkXX47iqcazBJaNfSVmUqqXRLtapSWcfdX2eOspPmLIG8yvOijmEJc.ZjyNdrbsfZQLlZw; path=/; expires=Thu, 27-Feb-25 19:30:50 GMT; domain=.api.openai.com; HttpOnly; Secure; SameSite=None, _cfuvid=yST55qDp80X8Awd5In5n2sVxkKLYVQKORUaVlNFLbIk-1740682850060-0.0.1.1-604800000; path=/; domain=.api.openai.com; HttpOnly; Secure; SameSite=None', 'X-Content-Type-Options': 'nosniff', 'Server': 'cloudflare', 'CF-RAY': '918a6b801e6a6213-ORD', 'Content-Encoding': 'gzip', 'alt-svc': 'h3=":443"; ma=86400'}
+2025-02-27 19:00:50,067 - INFO - Completed transcription, detected language: en
+2025-02-27 19:00:50,067 - INFO - Transcription (preview): 
+2025-02-27 19:00:50,067 - INFO - Language: en
+2025-02-27 19:00:50,067 - INFO - Total transcription length: 0 characters
+2025-02-27 19:00:50,067 - INFO - Processing 4 headers: ['Key Points', 'Action Items', 'Summary', 'Transcript']
+2025-02-27 19:00:50,068 - WARNING - No valid transcription data available
+2025-02-27 19:00:50,069 - INFO - 172.31.128.39 - - [27/Feb/2025 19:00:50] "POST /api/process_audio HTTP/1.1" 200 -

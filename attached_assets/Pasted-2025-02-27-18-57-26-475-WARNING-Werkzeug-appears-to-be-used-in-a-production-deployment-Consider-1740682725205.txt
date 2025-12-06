@@ -1,0 +1,46 @@
+2025-02-27 18:57:26,475 - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-02-27 18:57:26,838 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:26] "GET / HTTP/1.1" 200 -
+2025-02-27 18:57:27,176 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:27] "GET /static/css/main.9ecb2117.css HTTP/1.1" 200 -
+2025-02-27 18:57:27,305 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:27] "GET /static/js/main.04ac2a02.js HTTP/1.1" 200 -
+2025-02-27 18:57:28,197 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /static/media/LogoMeetingMemo.d0b5967e68114708fcc9.png HTTP/1.1" 200 -
+2025-02-27 18:57:28,253 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /static/media/Aptos.28b557123cf03c7db634.ttf HTTP/1.1" 200 -
+2025-02-27 18:57:28,255 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /static/media/Aptos-Bold.44d52cede70509c8f5b7.ttf HTTP/1.1" 200 -
+2025-02-27 18:57:28,334 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /api/whoami HTTP/1.1" 200 -
+2025-02-27 18:57:28,449 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /socket.io/?EIO=4&transport=polling&t=pi7w98k5 HTTP/1.1" 200 -
+2025-02-27 18:57:28,647 - INFO - Client connected: J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:57:28,648 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "POST /socket.io/?EIO=4&transport=polling&t=pi86rpfb&sid=dVw5sf1xN1kdrbK-AAAA HTTP/1.1" 200 -
+2025-02-27 18:57:28,658 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:28] "GET /socket.io/?EIO=4&transport=polling&t=pi871qg9&sid=dVw5sf1xN1kdrbK-AAAA HTTP/1.1" 200 -
+2025-02-27 18:57:29,172 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:29] "GET /socket.io/?EIO=4&transport=polling&t=pi8aksc1&sid=dVw5sf1xN1kdrbK-AAAA HTTP/1.1" 200 -
+2025-02-27 18:57:38,281 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:38] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:57:48,272 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:48] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:57:58,301 - INFO - 172.31.128.39 - - [27/Feb/2025 18:57:58] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:58:08,279 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:08] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:58:18,291 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:18] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:58:20,735 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:20] "GET /static/media/ShareSystemAudio.ff667e96ea64ae432fd2.png HTTP/1.1" 200 -
+2025-02-27 18:58:28,270 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:28] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:58:29,920 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:29] "GET /processor.js HTTP/1.1" 200 -
+2025-02-27 18:58:30,211 - INFO - Transcription started for client J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,212 - INFO - Starting chunked recognize function for sid: J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,267 - INFO - Audio generator started for sid: J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,878 - INFO - Transcription stopped for client J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,960 - INFO - Streaming recognition chunk started for sid: J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,960 - INFO - Exiting recognize() loop for sid: J7T0MVGZ0yobiAYXAAAB
+2025-02-27 18:58:30,991 - INFO - POST /api/process_audio
+2025-02-27 18:58:30,993 - INFO - Saved raw file as ./uploads/received_audio_20250227185830.webm
+2025-02-27 18:58:30,993 - INFO - Raw file size: 0.01 MB
+2025-02-27 18:58:31,284 - INFO - Detected audio codec: opus
+2025-02-27 18:58:31,540 - INFO - Converted file to WAV: ./uploads/received_audio_20250227185830.wav
+2025-02-27 18:58:31,540 - INFO - WAV file size: 0.03 MB
+2025-02-27 18:58:31,764 - INFO - Audio duration: 0.9 seconds
+2025-02-27 18:58:31,764 - INFO - Processing 1 audio chunks
+2025-02-27 18:58:31,764 - INFO - Transcribing chunk 1/1
+2025-02-27 18:58:31,764 - INFO - Chunk 1 size: 0.03 MB
+2025-02-27 18:58:32,096 - INFO - Chunk 1/1 API response status: 400
+2025-02-27 18:58:32,096 - ERROR - Error transcribing chunk 1: API returned status code 400: Could not parse multipart form
+2025-02-27 18:58:32,096 - INFO - Completed transcription, detected language: en
+2025-02-27 18:58:32,096 - INFO - Transcription (preview): [Error transcribing part 1]
+2025-02-27 18:58:32,096 - INFO - Language: en
+2025-02-27 18:58:32,096 - INFO - Total transcription length: 27 characters
+2025-02-27 18:58:32,097 - INFO - Processing 4 headers: ['Key Points', 'Action Items', 'Summary', 'Transcript']
+2025-02-27 18:58:32,097 - WARNING - No valid transcription data available
+2025-02-27 18:58:32,098 - INFO - 172.31.128.39 - - [27/Feb/2025 18:58:32] "POST /api/process_audio HTTP/1.1" 200 -

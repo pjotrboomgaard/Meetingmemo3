@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manual MediaRecorder Test</title>
+</head>
+<body>
+  <button id="startBtn">Start Recording</button>
+  <button id="requestChunkBtn">Request Chunk</button>
+  <button id="stopBtn">Stop</button>
+  <script>
+    let recorder;
+    let recordedChunks = [];
+
+    document.getElementById("startBtn").addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = "audio/webm;codecs=opus"; 
+        recorder = new MediaRecorder(stream, { mimeType });
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            recordedChunks.push(e.data);
+            console.log("Chunk received:", e.data);
+          }
+        };
+
+        recorder.start();
+        console.log("Recording started (no timeslice)...");
+      } catch (err) {
+        console.error("Error accessing microphone:", err);
+      }
+    });
+
+    document.getElementById("requestChunkBtn").addEventListener("click", () => {
+      if (recorder && recorder.state === "recording") {
+        console.log("Manually requesting chunk...");
+        recorder.requestData();
+      }
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      if (recorder) {
+        recorder.stop();
+        console.log("Recording stopped.");
+
+        // Just as a quick test, download the combined chunks
+        const blob = new Blob(recordedChunks, { type: "audio/webm" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "testRecording.webm";
+        link.click();
+      }
+    });
+  </script>
+</body>
+</html>

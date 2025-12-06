@@ -1,0 +1,80 @@
+2025-02-27 18:25:06,651 - INFO - Transcription stopped for client tmbPn3mfP2DQgVRlAAAB
+2025-02-27 18:25:06,990 - INFO - Exiting recognize() loop for sid: tmbPn3mfP2DQgVRlAAAB
+2025-02-27 18:25:07,716 - INFO - POST /api/process_audio
+2025-02-27 18:25:13,795 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:13] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:25:23,428 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:23] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:25:27,339 - INFO - Saved raw file as ./uploads/received_audio_20250227182527.webm
+2025-02-27 18:25:27,339 - INFO - Raw file size: 17.89 MB
+2025-02-27 18:25:30,933 - INFO - Converted file to WAV: ./uploads/received_audio_20250227182527.wav
+2025-02-27 18:25:30,934 - INFO - WAV file size: 212.15 MB
+2025-02-27 18:25:31,167 - INFO - Audio duration: 1158.6 seconds
+2025-02-27 18:25:31,168 - INFO - Splitting audio into 5 chunks
+2025-02-27 18:25:33,409 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:33] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:25:42,027 - INFO - Processing 5 audio chunks
+2025-02-27 18:25:42,027 - INFO - Transcribing chunk 1/5
+2025-02-27 18:25:43,432 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:43] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:25:44,334 - INFO - Chunk 1/5 API response status: 400
+2025-02-27 18:25:44,334 - ERROR - Error transcribing chunk 1: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+2025-02-27 18:25:44,335 - ERROR - Exception details: Traceback (most recent call last):
+  File "/home/runner/workspace/app.py", line 341, in transcribe_audio
+    response.raise_for_status()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+
+2025-02-27 18:25:44,337 - INFO - Transcribing chunk 2/5
+2025-02-27 18:25:46,298 - INFO - Chunk 2/5 API response status: 400
+2025-02-27 18:25:46,299 - ERROR - Error transcribing chunk 2: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+2025-02-27 18:25:46,299 - ERROR - Exception details: Traceback (most recent call last):
+  File "/home/runner/workspace/app.py", line 341, in transcribe_audio
+    response.raise_for_status()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+
+2025-02-27 18:25:46,300 - INFO - Transcribing chunk 3/5
+2025-02-27 18:25:48,078 - INFO - Chunk 3/5 API response status: 400
+2025-02-27 18:25:48,078 - ERROR - Error transcribing chunk 3: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+2025-02-27 18:25:48,078 - ERROR - Exception details: Traceback (most recent call last):
+  File "/home/runner/workspace/app.py", line 341, in transcribe_audio
+    response.raise_for_status()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+
+2025-02-27 18:25:48,081 - INFO - Transcribing chunk 4/5
+2025-02-27 18:25:49,997 - INFO - Chunk 4/5 API response status: 400
+2025-02-27 18:25:49,997 - ERROR - Error transcribing chunk 4: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+2025-02-27 18:25:49,997 - ERROR - Exception details: Traceback (most recent call last):
+  File "/home/runner/workspace/app.py", line 341, in transcribe_audio
+    response.raise_for_status()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+
+2025-02-27 18:25:49,998 - INFO - Transcribing chunk 5/5
+2025-02-27 18:25:51,600 - INFO - Chunk 5/5 API response status: 400
+2025-02-27 18:25:51,600 - ERROR - Error transcribing chunk 5: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+2025-02-27 18:25:51,600 - ERROR - Exception details: Traceback (most recent call last):
+  File "/home/runner/workspace/app.py", line 341, in transcribe_audio
+    response.raise_for_status()
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.openai.com/v1/audio/transcriptions
+
+2025-02-27 18:25:51,602 - INFO - Completed transcription, detected language: en
+2025-02-27 18:25:51,605 - INFO - Transcription (preview): [Error transcribing part 1]  [Error transcribing part 2]  [Error transcribing part 3]  [Error transcribing part 4]  [Error transcribing part 5]
+2025-02-27 18:25:51,605 - INFO - Language: en
+2025-02-27 18:25:51,605 - INFO - Total transcription length: 143 characters
+2025-02-27 18:25:51,605 - INFO - Processing 4 headers: ['Key Points', 'Action Items', 'Summary', 'Transcript']
+2025-02-27 18:25:51,605 - INFO - Generating content for header: Key Points
+2025-02-27 18:25:53,411 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:53] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-27 18:25:53,446 - INFO - Generated 141 characters for Key Points
+2025-02-27 18:25:53,447 - INFO - Generating content for header: Action Items
+2025-02-27 18:25:55,085 - INFO - Generated 105 characters for Action Items
+2025-02-27 18:25:55,085 - INFO - Generating content for header: Summary
+2025-02-27 18:25:56,755 - INFO - Generated 124 characters for Summary
+2025-02-27 18:25:56,756 - INFO - Generating content for header: Transcript
+2025-02-27 18:25:56,756 - INFO - Generated 143 characters for Transcript
+2025-02-27 18:25:56,789 - INFO - 172.31.128.39 - - [27/Feb/2025 18:25:56] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-27 18:26:03,422 - INFO - 172.31.128.39 - - [27/Feb/2025 18:26:03] "GET /api/backend_logs HTTP/1.1" 200 -

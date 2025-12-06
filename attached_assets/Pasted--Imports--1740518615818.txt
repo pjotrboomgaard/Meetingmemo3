@@ -1,0 +1,635 @@
+################################################################
+# Imports
+################################################################
+import os
+import subprocess
+import traceback
+import requests
+import logging
+import json
+import math
+import time
+import base64
+from datetime import datetime
+import threading
+
+from flask import (Flask, request, jsonify, send_file, send_from_directory,
+                   session, redirect, url_for)
+from flask_cors import CORS
+from flask_socketio import SocketIO, emit
+from dotenv import load_dotenv
+
+# For Database + Google OAuth
+from flask_sqlalchemy import SQLAlchemy
+from flask_dance.contrib.google import make_google_blueprint, google
+
+# For docx generation
+import io
+from docx import Document
+from docx.shared import Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from bs4 import BeautifulSoup, NavigableString
+
+# For PDF or DOCX text extraction
+import subprocess
+import PyPDF2
+from docx import Document as DocxDocument
+
+# Google Speech
+from google.cloud import speech_v1p1beta1 as speech
+from google.oauth2 import service_account
+
+# For Replit: to ensure HTTPS scheme behind proxy
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+load_dotenv()
+
+################################################################
+# Flask App Configuration
+################################################################
+
+app = Flask(__name__, static_folder="build", static_url_path="/")
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+app.config["PREFERRED_URL_SCHEME"] = "https"
+
+# Use a secret key for sessions
+app.secret_key = os.getenv("SECRET_KEY", "some-random-secret")
+
+CORS(app)
+
+# Socket.IO
+socketio = SocketIO(app, cors_allowed_origins="*")
+
+################################################################
+# Logging Configuration
+################################################################
+
+logging.basicConfig(level=logging.INFO)  # Info-level logs in production
+
+# Create a global list to store log messages
+log_messages = []
+
+# Custom logging handler to append logs to the list
+class ListHandler(logging.Handler):
+    def emit(self, record):
+        log_messages.append(self.format(record))
+
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+list_handler = ListHandler()
+formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
+list_handler.setFormatter(formatter)
+logger.addHandler(list_handler)
+
+################################################################
+# Database Setup (SQLite)
+################################################################
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+db = SQLAlchemy(app)
+
+# A simple User model
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    google_id = db.Column(db.String(255), unique=True)
+    email = db.Column(db.String(255), unique=True)
+    name = db.Column(db.String(255))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f"<User {self.id} {self.email}>"
+
+# NEW: MeetingMemo model
+class MeetingMemo(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    content = db.Column(db.Text, default='')
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f"<MeetingMemo {self.id} user={self.user_id}>"
+
+with app.app_context():
+    db.create_all()  # Create tables if they don't exist yet
+
+################################################################
+# Google OAuth with Flask-Dance
+################################################################
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
+
+google_bp = make_google_blueprint(
+    client_id=GOOGLE_CLIENT_ID,
+    client_secret=GOOGLE_CLIENT_SECRET,
+    scope=[
+        "openid",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile",
+    ],
+    redirect_url="/google_login_callback",
+)
+
+app.register_blueprint(google_bp, url_prefix="/api/oauth")
+
+@app.route("/google_login_callback")
+def google_login_callback():
+    # If user is not authorized, redirect to google login
+    if not google.authorized:
+        return redirect(url_for("google.login"))
+
+    # Fetch user info from Google
+    resp = google.get("/oauth2/v2/userinfo")
+    if not resp.ok:
+        return "Failed to fetch user info from Google", 400
+
+    data = resp.json()  # e.g. { "id":..., "email":..., "name":..., ... }
+    google_id = data["id"]
+    email = data.get("email", None)
+    name = data.get("name", "")
+
+    # Check if user with this google_id already exists
+    user = User.query.filter_by(google_id=google_id).first()
+    if not user:
+        # If new, create
+        user = User(google_id=google_id, email=email, name=name)
+        db.session.add(user)
+        db.session.commit()
+
+    # Store user_id in session
+    session["user_id"] = user.id
+    return redirect("/")  # Go back to React front-end (root)
+
+@app.route("/api/whoami", methods=["GET"])
+def whoami():
+    """
+    Returns whether the user is logged in, plus user info if so.
+    """
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"isLoggedIn": False}), 200
+
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({"isLoggedIn": False}), 200
+
+    return jsonify({
+        "isLoggedIn": True,
+        "user": {
+            "id": user.id,
+            "google_id": user.google_id,
+            "email": user.email,
+            "name": user.name,
+        }
+    }), 200
+
+################################################################
+# Load Other Environment Variables
+################################################################
+
+api_key = os.getenv("OPENAI_API_KEY")
+if not api_key:
+    raise Exception("OPENAI_API_KEY is not set.")
+
+encoded_credentials = os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
+if not encoded_credentials:
+    raise Exception("GOOGLE_APPLICATION_CREDENTIALS_JSON is not set.")
+
+# Decode and parse the JSON credentials for Google Cloud Speech
+credentials_json = base64.b64decode(encoded_credentials).decode("utf-8")
+credentials_dict = json.loads(credentials_json)
+credentials = service_account.Credentials.from_service_account_info(credentials_dict)
+speech_client = speech.SpeechClient(credentials=credentials)
+
+################################################################
+# File/Audio Helpers
+################################################################
+
+UPLOAD_DIR = "./uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+def convert_to_wav(input_file_path, output_file_path):
+    command = ["ffmpeg", "-y", "-i", input_file_path, output_file_path]
+    subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+def transcribe_audio(file_path):
+    headers = {"Authorization": f"Bearer {api_key}"}
+    files = {
+        "file": (os.path.basename(file_path), open(file_path, "rb"), "audio/wav"),
+        "model": (None, "whisper-1"),
+        "response_format": (None, "verbose_json"),
+    }
+    response = requests.post("https://api.openai.com/v1/audio/transcriptions",
+                             headers=headers,
+                             files=files)
+    response.raise_for_status()
+    data = response.json()
+    transcription = data["text"]
+    lang = data["language"].lower()
+
+    language_mapping = {
+        "english": "en",
+        "dutch": "nl",
+        "spanish": "es",
+        "french": "fr",
+        "german": "de",
+    }
+    lang_code = language_mapping.get(lang, "en")  # default to 'en'
+    return transcription, lang_code
+
+def send_openai_request(transcription, header, lang_code):
+    if header.strip().lower() in ["transcript", "transcription"]:
+        return transcription
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    prompt = f"""
+I want you to act as a meeting assistant. Based on the following transcription of a meeting, please generate the content for the section titled '{header}'. The content should be appropriate for that section and derived from the transcription.
+
+Your response should be in the same language as the transcription.
+
+Please provide only the content for the section '{header}', without including the header itself.
+
+Transcription:
+{transcription}
+"""
+
+    request_body = {
+        "model": "gpt-4",
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are a helpful assistant that generates content for given sections based on a transcription.",
+            },
+            {
+                "role": "user",
+                "content": prompt
+            },
+        ],
+        "max_tokens": 2048,
+    }
+
+    response = requests.post("https://api.openai.com/v1/chat/completions",
+                             headers=headers,
+                             json=request_body)
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
+
+################################################################
+# Document Processing / Endpoints
+################################################################
+
+@app.route("/api/process_audio", methods=["POST"])
+def process_audio():
+    """
+    1) Receives an audio file,
+    2) Converts to WAV,
+    3) Transcribes via OpenAI Whisper,
+    4) For each header, calls GPT to generate text,
+    5) Combines them into `sections`,
+    6) If user is logged in, store them as a new MeetingMemo,
+    7) Return the sections + new memo_id (if any).
+    """
+    try:
+        app.logger.info("POST /api/process_audio")
+        if "audio" not in request.files:
+            return jsonify({"error": "No audio file provided"}), 400
+
+        file = request.files["audio"]
+        raw_path = os.path.join(UPLOAD_DIR, "received_audio.webm")
+        wav_path = os.path.join(UPLOAD_DIR, "received_audio.wav")
+        file.save(raw_path)
+        app.logger.info(f"Saved raw file as {raw_path}")
+
+        convert_to_wav(raw_path, wav_path)
+        app.logger.info(f"Converted file to WAV: {wav_path}")
+
+        transcription, lang_code = transcribe_audio(wav_path)
+
+        headers_json = request.form.get("headers")
+        if headers_json:
+            headers_list = json.loads(headers_json)
+        else:
+            headers_list = []
+
+        sections = []
+        for header in headers_list:
+            text_for_section = send_openai_request(transcription, header, lang_code)
+            sections.append({"header": header, "text": text_for_section})
+
+        # Clean up
+        os.remove(raw_path)
+        os.remove(wav_path)
+
+        # Optionally store in DB if user is logged in
+        user_id = session.get("user_id")
+        new_memo_id = None
+        if user_id:
+            # Combine all text for storage (plain text or just create a big string)
+            # For example, store as a simple text with each header + text joined:
+            combined_text = ""
+            for s in sections:
+                combined_text += f"{s['header'].upper()}:\n{s['text']}\n\n"
+
+            memo = MeetingMemo(user_id=user_id, content=combined_text)
+            db.session.add(memo)
+            db.session.commit()
+            new_memo_id = memo.id
+            app.logger.info(f"Created new MeetingMemo {new_memo_id} for user {user_id}")
+
+        return jsonify({
+            "sections": sections,
+            "language": lang_code,
+            "memo_id": new_memo_id,
+        })
+
+    except Exception as e:
+        app.logger.error(f"Error processing audio: {str(e)}")
+        traceback.print_exc()
+        return jsonify({
+            "error": "An error occurred during audio processing.",
+            "details": str(e),
+            "traceback": traceback.format_exc(),
+        }), 500
+
+@app.route("/api/generate_docx", methods=["POST"])
+def generate_docx():
+    try:
+        data = request.get_json()
+        app.logger.info(f"POST /api/generate_docx with data: {data}")
+
+        document_content = data["documentContent"]
+        currentDate = datetime.now().strftime("%d-%m-%Y")
+
+        doc = Document()
+        style = doc.styles["Normal"]
+        font = style.font
+        font.name = "Arial"
+        font.size = Pt(12)
+
+        soup = BeautifulSoup(document_content, "html.parser")
+
+        for element in soup.recursiveChildGenerator():
+            if isinstance(element, NavigableString):
+                continue
+            elif element.name == "h1":
+                doc.add_heading(element.get_text(), level=1)
+            elif element.name in ["h2"]:
+                doc.add_heading(element.get_text(), level=2)
+            elif element.name in ["h3", "b", "strong"]:
+                doc.add_heading(element.get_text(), level=3)
+            elif element.name == "p":
+                doc.add_paragraph(element.get_text())
+            elif element.name == "br":
+                doc.add_paragraph("")
+
+        doc_io = io.BytesIO()
+        doc.save(doc_io)
+        doc_io.seek(0)
+
+        return send_file(
+            doc_io,
+            mimetype="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            as_attachment=True,
+            download_name=f"MeetingMemo_{currentDate}.docx",
+        )
+
+    except Exception as e:
+        app.logger.error(f"Error generating DOCX: {str(e)}")
+        traceback.print_exc()
+        return jsonify({
+            "error": "An error occurred generating the DOCX file.",
+            "details": str(e),
+            "traceback": traceback.format_exc(),
+        }), 500
+
+@app.route("/api/upload_document", methods=["POST"])
+def upload_document():
+    try:
+        app.logger.info("POST /api/upload_document")
+        if "document" not in request.files:
+            return jsonify({"error": "No document file provided"}), 400
+
+        file = request.files["document"]
+        filename = file.filename
+        file_path = os.path.join(UPLOAD_DIR, filename)
+        file.save(file_path)
+
+        if filename.lower().endswith(".pdf"):
+            extracted_text = extract_text_from_pdf(file_path)
+        elif filename.lower().endswith(".docx"):
+            extracted_text = extract_text_from_docx(file_path)
+        else:
+            return jsonify({"error": "Unsupported file type"}), 400
+
+        os.remove(file_path)
+        processed_text = process_text_with_headers(extracted_text)
+
+        return jsonify({
+            "extractedText": extracted_text,
+            "processedText": processed_text
+        })
+
+    except Exception as e:
+        app.logger.error(f"Error processing document: {str(e)}")
+        traceback.print_exc()
+        return jsonify({
+            "error": "An error occurred during document processing.",
+            "details": str(e),
+            "traceback": traceback.format_exc(),
+        }), 500
+
+def extract_text_from_pdf(file_path):
+    text = ""
+    with open(file_path, "rb") as f:
+        reader = PyPDF2.PdfReader(f)
+        for page_num in range(len(reader.pages)):
+            page = reader.pages[page_num]
+            text += page.extract_text()
+    return text
+
+def extract_text_from_docx(file_path):
+    doc = DocxDocument(file_path)
+    return "\n".join(para.text for para in doc.paragraphs)
+
+def process_text_with_headers(extracted_text):
+    # ...
+    # (Same code as before or adapt as needed for your workflow)
+    # ...
+    # For brevity, kept minimal:
+    return extracted_text  # or process with GPT if you prefer
+
+################################################################
+# NEW: Endpoints to List & Update Meeting Memos
+################################################################
+
+@app.route("/api/memos", methods=["GET"])
+def list_memos():
+    """
+    Returns the current user's meeting memos, newest first.
+    Requires user to be logged in.
+    """
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"error": "Not logged in"}), 401
+
+    memos = MeetingMemo.query.filter_by(user_id=user_id).order_by(MeetingMemo.created_at.desc()).all()
+    results = []
+    for memo in memos:
+        results.append({
+            "id": memo.id,
+            "content": memo.content,
+            "created_at": memo.created_at.isoformat()
+        })
+    return jsonify(results), 200
+
+@app.route("/api/memos/<int:memo_id>", methods=["PUT"])
+def update_memo(memo_id):
+    """
+    Update the content of an existing memo, if it belongs to the logged-in user.
+    Expects JSON like { "content": "New text" }
+    """
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"error": "Not logged in"}), 401
+
+    memo = MeetingMemo.query.filter_by(id=memo_id, user_id=user_id).first()
+    if not memo:
+        return jsonify({"error": "Memo not found or not yours"}), 404
+
+    data = request.get_json()
+    new_content = data.get("content", "")
+    memo.content = new_content
+    db.session.commit()
+    return jsonify({"success": True}), 200
+
+@app.route("/api/backend_logs", methods=["GET"])
+def get_backend_logs():
+    return jsonify(log_messages)
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_react_app(path):
+    if path != "" and os.path.exists(os.path.join(app.static_folder, path)):
+        return send_from_directory(app.static_folder, path)
+    else:
+        return send_from_directory(app.static_folder, "index.html")
+
+################################################################
+# Socket.IO for Live Transcription
+################################################################
+
+clients = {}
+
+def audio_generator(sid):
+    while clients[sid]["transcribe"]:
+        if clients[sid]["audio_stream"]:
+            yield clients[sid]["audio_stream"].pop(0)
+        else:
+            time.sleep(0.1)
+
+def requests_generator(sid, end_time, base_streaming_config):
+    for chunk in audio_generator(sid):
+        if time.time() > end_time:
+            break
+        yield speech.StreamingRecognizeRequest(audio_content=chunk)
+
+def recognize(sid, streaming_config):
+    app.logger.info(f"Starting chunked recognize function for sid: {sid}")
+    while True:
+        if not clients[sid]["transcribe"]:
+            break
+        chunk_duration = 4 * 60
+        end_time = time.time() + chunk_duration
+        try:
+            responses = speech_client.streaming_recognize(
+                streaming_config, requests_generator(sid, end_time, streaming_config)
+            )
+            for response in responses:
+                if not response.results:
+                    continue
+                result = response.results[0]
+                transcript = result.alternatives[0].transcript
+                is_final = result.is_final
+                socketio.emit("transcription", {"text": transcript, "is_final": is_final}, room=sid)
+        except Exception as e:
+            app.logger.error(f"Error in streaming recognition for sid {sid}: {e}")
+            break
+    app.logger.info(f"Exiting recognize() loop for sid: {sid}")
+
+@socketio.on("connect")
+def handle_connect():
+    sid = request.sid
+    logger.info(f"Client connected: {sid}")
+    if sid not in clients:
+        clients[sid] = {
+            "transcribe": False,
+            "audio_stream": [],
+            "sample_rate": 44100,
+        }
+
+@socketio.on("start_transcription")
+def handle_start_transcription(data):
+    sid = request.sid
+    logger.info(f"Transcription started for client {sid}")
+    sample_rate = data.get("sampleRate", 44100)
+    language_code = data.get("languageCode", "en-US")
+    alt_langs = data.get("alternativeLanguages", ["nl-NL", "fr-FR", "es-ES"])
+
+    clients[sid]["transcribe"] = True
+    clients[sid]["sample_rate"] = sample_rate
+
+    config = speech.RecognitionConfig(
+        encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
+        sample_rate_hertz=sample_rate,
+        language_code=language_code,
+        alternative_language_codes=alt_langs,
+    )
+    streaming_config = speech.StreamingRecognitionConfig(
+        config=config,
+        interim_results=True,
+        single_utterance=False
+    )
+
+    threading.Thread(target=recognize, args=(sid, streaming_config)).start()
+
+@socketio.on("audio_chunk")
+def handle_audio_chunk(data):
+    sid = request.sid
+    if sid not in clients:
+        clients[sid] = {"transcribe": False, "audio_stream": [], "sample_rate": 44100}
+    if clients[sid]["transcribe"]:
+        clients[sid]["audio_stream"].append(data)
+
+@socketio.on("stop_transcription")
+def handle_stop_transcription():
+    sid = request.sid
+    if sid in clients:
+        clients[sid]["transcribe"] = False
+        logger.info(f"Transcription stopped for client {sid}")
+
+@socketio.on("disconnect")
+def handle_disconnect():
+    sid = request.sid
+    logger.info(f"Client disconnected: {sid}")
+    if sid in clients:
+        clients[sid]["transcribe"] = False
+
+################################################################
+# Run
+################################################################
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5001))
+    print(f"Flask is running on port {port}")
+    socketio.run(
+        app,
+        host="0.0.0.0",
+        port=port,
+        debug=False,
+        use_reloader=True,
+        allow_unsafe_werkzeug=True,
+    )

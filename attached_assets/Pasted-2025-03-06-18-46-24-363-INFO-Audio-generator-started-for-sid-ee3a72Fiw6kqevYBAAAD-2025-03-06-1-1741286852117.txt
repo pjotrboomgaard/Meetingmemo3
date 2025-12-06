@@ -1,0 +1,50 @@
+2025-03-06 18:46:24,363 - INFO - Audio generator started for sid: ee3a72Fiw6kqevYBAAAD
+2025-03-06 18:46:28,004 - INFO - Streaming recognition chunk started for sid: ee3a72Fiw6kqevYBAAAD
+2025-03-06 18:46:28,005 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker (final=False)
+2025-03-06 18:46:28,005 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik (final=False)
+2025-03-06 18:46:28,006 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker (final=False)
+2025-03-06 18:46:28,006 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker (final=False)
+2025-03-06 18:46:28,006 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker (final=False)
+2025-03-06 18:46:28,007 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik (final=False)
+2025-03-06 18:46:28,007 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou (final=False)
+2025-03-06 18:46:28,008 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van (final=False)
+2025-03-06 18:46:28,008 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas (final=False)
+2025-03-06 18:46:28,008 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas (final=False)
+2025-03-06 18:46:28,009 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas (final=False)
+2025-03-06 18:46:28,009 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas (final=False)
+2025-03-06 18:46:28,010 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas (final=False)
+2025-03-06 18:46:28,010 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik (final=False)
+2025-03-06 18:46:28,010 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik (final=False)
+2025-03-06 18:46:28,011 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets (final=False)
+2025-03-06 18:46:28,011 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op (final=False)
+2025-03-06 18:46:28,114 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn (final=False)
+2025-03-06 18:46:28,122 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets (final=False)
+2025-03-06 18:46:28,737 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets (final=False)
+2025-03-06 18:46:29,073 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets (final=False)
+2025-03-06 18:46:29,332 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets (final=False)
+2025-03-06 18:46:29,354 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen (final=False)
+2025-03-06 18:46:29,534 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen fietsen (final=False)
+2025-03-06 18:46:29,818 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen fietsen fietsen (final=False)
+2025-03-06 18:46:29,924 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen fietsen fietsen (final=False)
+2025-03-06 18:46:30,065 - INFO - Transcription stopped for client ee3a72Fiw6kqevYBAAAD
+2025-03-06 18:46:30,143 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen fietsen fietsen (final=False)
+2025-03-06 18:46:30,290 - INFO - Transcription for sid ee3a72Fiw6kqevYBAAAD: lekker ik hou van kaas Ik fiets op mijn fiets fietsen fietsen fietsen Ik hou van fietsen (final=True)
+2025-03-06 18:46:30,300 - INFO - Exiting recognize() loop for sid: ee3a72Fiw6kqevYBAAAD
+2025-03-06 18:46:31,350 - INFO - POST /api/process_audio
+2025-03-06 18:46:32,109 - INFO - Saved raw file as ./uploads/temp_audio_20250306184632.webm
+2025-03-06 18:46:32,109 - INFO - Raw file size: 0.14 MB
+2025-03-06 18:46:32,137 - INFO - 172.31.128.31 - - [06/Mar/2025 18:46:32] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-03-06 18:46:32,319 - INFO - Detected audio codec: opus
+2025-03-06 18:46:32,548 - INFO - Converted file to WAV: ./uploads/received_audio_20250306184632.wav
+2025-03-06 18:46:32,548 - INFO - WAV file size: 0.28 MB
+2025-03-06 18:46:32,753 - INFO - Audio duration: 9.24 seconds
+2025-03-06 18:46:32,754 - INFO - Processing 1 audio chunks
+2025-03-06 18:46:32,754 - INFO - Transcribing chunk 1/1
+2025-03-06 18:46:32,754 - INFO - Chunk 1 size: 0.28 MB
+2025-03-06 18:46:33,875 - INFO - Chunk 1/1 API response status: 200
+2025-03-06 18:46:33,875 - INFO - Completed transcription, detected language: nl
+2025-03-06 18:46:41,152 - INFO - 172.31.128.31 - - [06/Mar/2025 18:46:41] "POST /api/process_audio HTTP/1.1" 200 -
+2025-03-06 18:46:41,592 - INFO - 172.31.128.31 - - [06/Mar/2025 18:46:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-03-06 18:46:51,560 - INFO - 172.31.128.31 - - [06/Mar/2025 18:46:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-03-06 18:47:01,709 - INFO - 172.31.128.31 - - [06/Mar/2025 18:47:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-03-06 18:47:14,408 - INFO - 172.31.128.31 - - [06/Mar/2025 18:47:14] "GET /api/backend_logs HTTP/1.1" 200 -

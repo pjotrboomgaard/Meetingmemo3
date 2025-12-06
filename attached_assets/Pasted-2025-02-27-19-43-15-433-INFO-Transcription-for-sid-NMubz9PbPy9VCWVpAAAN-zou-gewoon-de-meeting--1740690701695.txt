@@ -1,0 +1,50 @@
+2025-02-27 19:43:15,433 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan (final=False)
+2025-02-27 19:43:15,649 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben (final=False)
+2025-02-27 19:43:15,673 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben (final=False)
+2025-02-27 19:43:15,863 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij (final=False)
+2025-02-27 19:43:15,867 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de (final=False)
+2025-02-27 19:43:15,979 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio (final=False)
+2025-02-27 19:43:16,090 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio (final=False)
+2025-02-27 19:43:16,194 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet (final=False)
+2025-02-27 19:43:16,305 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer (final=False)
+2025-02-27 19:43:16,417 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer (final=False)
+2025-02-27 19:43:16,427 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer (final=False)
+2025-02-27 19:43:16,748 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig (final=False)
+2025-02-27 19:43:16,980 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig moeten (final=False)
+2025-02-27 19:43:16,996 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig moeten hebben (final=False)
+2025-02-27 19:43:17,090 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig moeten hebben (final=False)
+2025-02-27 19:43:18,295 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig moeten hebben in principe (final=False)
+2025-02-27 19:43:18,339 - INFO - Transcription for sid NMubz9PbPy9VCWVpAAAN:  zou gewoon de meeting man als we gewoon alles moeten kunnen doen met de audio en dan hebben zij de audio niet meer nodig moeten hebben in principe (final=True)
+2025-02-27 19:43:50,664 - INFO - POST /api/process_audio
+2025-02-27 19:43:50,674 - INFO - Saved raw file as ./uploads/received_audio_20250227194350.webm
+2025-02-27 19:43:50,864 - INFO - Detected audio codec: opus
+2025-02-27 19:43:51,566 - INFO - Converted file to WAV: ./uploads/received_audio_20250227194350.wav
+2025-02-27 19:43:51,710 - INFO - Audio duration: 160.14 seconds
+2025-02-27 19:43:51,711 - INFO - Processing 1 audio chunks
+2025-02-27 19:43:59,021 - INFO - Transcription (preview): ik ga naar 5 seconden, als er gewoon een timer op zit ja ik denk dat dat de beste manier is want dan heb je hetzelfde gedrag op pokkie en bc en heb je geen clicks toegevoegd ja en dan als je het weer opnieuw wilt zien dan move je er gewoon vanaf en weer op terug en dan zie je het weer 5 seconden ja precies ik ga nu even weer op mijn lappy want anders heb ik wel even een lange meeting ik ben nu even op mijn bed aan het liggen ja dat is cool hoe gaat dit aan de lange audio code hij heeft wat nieuw...
+2025-02-27 19:44:28,335 - INFO - 127.0.0.1 - - [27/Feb/2025 19:44:28] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-27 19:46:39,593 - INFO - Audio generator started for sid: QRv53yyTJD_Q8PK6AAAR
+2025-02-27 19:47:56,302 - INFO - Audio generator started for sid: pEXuO4rQpXoxnArAAAAT
+2025-02-27 19:47:58,066 - INFO - POST /api/process_audio
+2025-02-27 19:47:58,069 - INFO - Saved raw file as ./uploads/received_audio_20250227194758.webm
+2025-02-27 19:47:58,253 - INFO - Detected audio codec: opus
+2025-02-27 19:47:58,465 - INFO - Converted file to WAV: ./uploads/received_audio_20250227194758.wav
+2025-02-27 19:47:58,628 - INFO - Audio duration: 1.98 seconds
+2025-02-27 19:47:58,628 - INFO - Processing 1 audio chunks
+2025-02-27 19:48:06,036 - INFO - 127.0.0.1 - - [27/Feb/2025 19:48:06] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-27 20:05:55,366 - INFO - 127.0.0.1 - - [27/Feb/2025 20:05:55] "GET /static/media/ShareSystemAudio.ff667e96ea64ae432fd2.png HTTP/1.1" 200 -
+2025-02-27 20:11:19,649 - INFO - POST /api/process_audio
+2025-02-27 20:11:19,693 - INFO - Saved raw file as ./uploads/received_audio_20250227201119.webm
+2025-02-27 20:11:19,844 - INFO - Detected audio codec: opus
+2025-02-27 20:11:25,260 - INFO - Converted file to WAV: ./uploads/received_audio_20250227201119.wav
+2025-02-27 20:11:25,432 - INFO - Audio duration: 1478.28 seconds
+2025-02-27 20:11:25,432 - INFO - Splitting audio into 7 chunks
+2025-02-27 20:11:28,025 - INFO - Processing 7 audio chunks
+2025-02-27 20:11:44,650 - INFO - Transcription response data: {'task': 'transcribe', 'language': 'dutch', 'duration': 240.0, 'text': "Ja, ik ben nu even aan het checken gewoon. Kijk dan. Die MyMeeting-memo is ook super nice. Ja. Eigenlijk het liefst die lange audio vanavond fiksen. Dan kan ik hem morgen bij mijn thesis meeting gebruiken. Precies. Ja, misschien wel. Ja. Het is wel een beetje hinderlijk dat je steeds een half uur moet wachten. Of twintig minuten. Om dat te testen. Ja, dat maakt het heel langzaam om die shit op te lossen. Deze specifiek. Ja. 
+2025-02-27 20:12:36,323 - INFO - Transcription (preview): Ja, ik ben nu even aan het checken gewoon. Kijk dan. Die MyMeeting-memo is ook super nice. Ja. Eigenlijk het liefst die lange audio vanavond fiksen. Dan kan ik hem morgen bij mijn thesis meeting gebruiken. Precies. Ja, misschien wel. Ja. Het is wel een beetje hinderlijk dat je steeds een half uur moet wachten. Of twintig minuten. Om dat te testen. Ja, dat maakt het heel langzaam om die shit op te lossen. Deze specifiek. Ja. Ja. Frank Lloyd Wright and his apprentices created. When I walked into t...
+2025-02-27 20:13:33,677 - INFO - 127.0.0.1 - - [27/Feb/2025 20:13:33] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-27 20:19:25,810 - INFO - 127.0.0.1 - - [27/Feb/2025 20:19:25] "[36mGET /static/media/ShareSystemAudio.ff667e96ea64ae432fd2.png HTTP/1.1[0m" 304 -
+2025-02-27 20:19:39,744 - INFO - Audio generator started for sid: yyh3mMKyTXFUrEpmAAAt
+2025-02-27 20:19:43,557 - INFO - 127.0.0.1 - - [27/Feb/2025 20:19:43] "GET /static/media/ShareSystemAudio.ff667e96ea64ae432fd2.png HTTP/1.1" 200 -
+2025-02-27 20:25:27,574 - INFO - Audio generator started for sid: TPBhh2QixhjwMMclAAA1
+2025-02-27 20:29:27,716 - INFO - Audio generator started for sid: TPBhh2QixhjwMMclAAA1

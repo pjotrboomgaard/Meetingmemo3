@@ -1,0 +1,121 @@
+Probleem, runde niet local.
+Oplossing: proxy toevoegen in package.json
+
+Runt nu wel local en deployed
+
+{
+"name": "my-app",
+"version": "0.1.0",
+"private": true,
+"proxy": "http://127.0.0.1:5000",
+"dependencies": {
+  "@emotion/react": "^11.13.3",
+
+Flask port naar 5001
+.env geen ports aangegeven
+
+React forward naar 5000 via proxy
+Flask runt op 50001
+Internal port forwarding van 5001 naar 5000
+External port forwarding van 5001 naar 5173
+
+
+if __name__ == '__main__':
+port = int(os.environ.get('PORT', 5001))  # Set Flask to run on port 80
+print(f"Flask is running on port {port}")
+app.run(host='0.0.0.0', port=port)
+
+
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "proxy": "http://127.0.0.1:5000",
+  "dependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.0",
+    "@mui/material": "^6.1.0",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.7.7",
+    "jspdf": "^2.5.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4",
+    "webpack": "^5.95.0",
+    "concurrently": "^7.6.0",
+    "pdfjs-dist": "^3.0.279",
+    "mammoth": "^1.4.2"
+  },
+  "scripts": {
+    "start": "concurrently \"react-scripts start\" \"python app.py\"",
+    "build": "react-scripts build",
+    "start:full": "concurrently \"react-scripts start\" \"python app.py\"",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
+modules = ["nodejs-20", "python-3.12", "web"]
+run = "npm run start"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["sh", "-c", "pip install -r requirements.txt && npm install && npm run start:full"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 80
+externalPort = 3001
+
+[[ports]]
+localPort = 81
+externalPort = 4200
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 3001
+externalPort = 80
+
+[[ports]]
+localPort = 3002
+externalPort = 3002
+
+[[ports]]
+localPort = 3003
+externalPort = 3003
+
+[[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
+localPort = 5001
+externalPort = 5173
+

@@ -1,0 +1,275 @@
+2025-02-28 16:02:11,151 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "[36mGET /static/media/Aptos.28b557123cf03c7db634.ttf HTTP/1.1[0m" 304 -
+2025-02-28 16:02:11,158 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "GET /api/whoami HTTP/1.1" 200 -
+2025-02-28 16:02:11,176 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "[36mGET /static/media/Aptos-Bold.44d52cede70509c8f5b7.ttf HTTP/1.1[0m" 304 -
+2025-02-28 16:02:11,177 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "GET /socket.io/?EIO=4&transport=polling&t=yomwlhz8 HTTP/1.1" 200 -
+2025-02-28 16:02:11,248 - ERROR - Exception on /api/recent_sessions [GET]
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask_cors/extension.py", line 194, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/app.py", line 1185, in get_recent_sessions
+    Session.created_at.desc()).limit(5).all()
+                                        ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2699, in all
+    return self._iter().all()  # type: ignore
+           ^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2853, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/context.py", line 305, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+[SQL: SELECT session.id AS session_id, session.user_id AS session_user_id, session.created_at AS session_created_at, session.status AS session_status, session.full_audio_path AS session_full_audio_path, session.duration AS session_duration, session.is_test_session AS session_is_test_session 
+FROM session ORDER BY session.created_at DESC 
+ LIMIT %(param_1)s]
+[parameters: {'param_1': 5}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-02-28 16:02:11,298 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "[35m[1mGET /api/recent_sessions HTTP/1.1[0m" 500 -
+2025-02-28 16:02:11,870 - INFO - Client connected: 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:11,870 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "POST /socket.io/?EIO=4&transport=polling&t=yonfuimr&sid=mekAPjmjVgxQJsTOAAAG HTTP/1.1" 200 -
+2025-02-28 16:02:11,871 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "GET /socket.io/?EIO=4&transport=polling&t=yonfum07&sid=mekAPjmjVgxQJsTOAAAG HTTP/1.1" 200 -
+2025-02-28 16:02:11,918 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:11] "[36mGET /manifest.json HTTP/1.1[0m" 304 -
+2025-02-28 16:02:12,191 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:12] "[36mGET /logo192.png HTTP/1.1[0m" 304 -
+2025-02-28 16:02:12,208 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:12] "GET /socket.io/?EIO=4&transport=polling&t=yonoklid&sid=mekAPjmjVgxQJsTOAAAG HTTP/1.1" 200 -
+2025-02-28 16:02:16,687 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:16] "[36mGET /processor.js HTTP/1.1[0m" 304 -
+2025-02-28 16:02:16,811 - INFO - Transcription started for client 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:16,812 - INFO - Starting chunked recognize function for sid: 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:16,813 - INFO - Audio generator started for sid: 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:18,090 - INFO - Transcription stopped for client 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:18,162 - INFO - POST /api/process_audio
+2025-02-28 16:02:18,164 - INFO - Saved raw file as ./uploads/temp_audio_20250228160218.webm
+2025-02-28 16:02:18,164 - INFO - Raw file size: 0.02 MB
+2025-02-28 16:02:18,303 - INFO - Streaming recognition chunk started for sid: 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:18,304 - INFO - Transcription for sid 7_Tfs9JaLgFdyN44AAAH: test (final=False)
+2025-02-28 16:02:18,305 - INFO - Transcription for sid 7_Tfs9JaLgFdyN44AAAH: this (final=False)
+2025-02-28 16:02:18,306 - INFO - Transcription for sid 7_Tfs9JaLgFdyN44AAAH: test (final=True)
+2025-02-28 16:02:18,326 - INFO - Exiting recognize() loop for sid: 7_Tfs9JaLgFdyN44AAAH
+2025-02-28 16:02:18,392 - INFO - Detected audio codec: opus
+2025-02-28 16:02:18,563 - INFO - Converted file to WAV: ./uploads/received_audio_20250228160218.wav
+2025-02-28 16:02:18,563 - INFO - WAV file size: 0.05 MB
+2025-02-28 16:02:18,733 - INFO - Audio duration: 1.5 seconds
+2025-02-28 16:02:18,733 - INFO - Processing 1 audio chunks
+2025-02-28 16:02:18,733 - INFO - Transcribing chunk 1/1
+2025-02-28 16:02:18,733 - INFO - Chunk 1 size: 0.05 MB
+2025-02-28 16:02:20,237 - INFO - Chunk 1/1 API response status: 200
+2025-02-28 16:02:20,237 - INFO - Completed transcription, detected language: en
+2025-02-28 16:02:21,169 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:02:25,823 - ERROR - Exception on /api/recent_sessions [GET]
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask_cors/extension.py", line 194, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/app.py", line 1185, in get_recent_sessions
+    Session.created_at.desc()).limit(5).all()
+                                        ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2699, in all
+    return self._iter().all()  # type: ignore
+           ^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2853, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/context.py", line 305, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+[SQL: SELECT session.id AS session_id, session.user_id AS session_user_id, session.created_at AS session_created_at, session.status AS session_status, session.full_audio_path AS session_full_audio_path, session.duration AS session_duration, session.is_test_session AS session_is_test_session 
+FROM session ORDER BY session.created_at DESC 
+ LIMIT %(param_1)s]
+[parameters: {'param_1': 5}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-02-28 16:02:25,879 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:25] "[35m[1mGET /api/recent_sessions HTTP/1.1[0m" 500 -
+2025-02-28 16:02:28,318 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:28] "POST /api/process_audio HTTP/1.1" 200 -
+2025-02-28 16:02:31,259 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:02:32,956 - ERROR - Exception on /api/recent_sessions [GET]
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask_cors/extension.py", line 194, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/flask/app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/app.py", line 1185, in get_recent_sessions
+    Session.created_at.desc()).limit(5).all()
+                                        ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2699, in all
+    return self._iter().all()  # type: ignore
+           ^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/query.py", line 2853, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2251, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/orm/context.py", line 305, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 516, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column session.full_audio_path does not exist
+LINE 1: ...ion_created_at, session.status AS session_status, session.fu...
+                                                             ^
+
+[SQL: SELECT session.id AS session_id, session.user_id AS session_user_id, session.created_at AS session_created_at, session.status AS session_status, session.full_audio_path AS session_full_audio_path, session.duration AS session_duration, session.is_test_session AS session_is_test_session 
+FROM session ORDER BY session.created_at DESC 
+ LIMIT %(param_1)s]
+[parameters: {'param_1': 5}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-02-28 16:02:33,015 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:33] "[35m[1mGET /api/recent_sessions HTTP/1.1[0m" 500 -
+2025-02-28 16:02:41,810 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:41] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:02:51,802 - INFO - 127.0.0.1 - - [28/Feb/2025 16:02:51] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:03:01,848 - INFO - 127.0.0.1 - - [28/Feb/2025 16:03:01] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:03:11,824 - INFO - 127.0.0.1 - - [28/Feb/2025 16:03:11] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:03:21,830 - INFO - 127.0.0.1 - - [28/Feb/2025 16:03:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:03:31,834 - INFO - 127.0.0.1 - - [28/Feb/2025 16:03:31] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:04:17,629 - INFO - 127.0.0.1 - - [28/Feb/2025 16:04:17] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:04:21,226 - INFO - 127.0.0.1 - - [28/Feb/2025 16:04:21] "GET /api/backend_logs HTTP/1.1" 200 -
+2025-02-28 16:04:31,829 - INFO - 127.0.0.1 - - [28/Feb/2025 16:04:31] "GET /api/backend_logs HTTP/1.1" 200 -
